@@ -46,14 +46,63 @@ class Product:
             return True
         else:
             return False
+
 # Exercise 3
 class User:
     def __init__(self, pUsername, pPassword):
-        # Write your code here
-        pass
+        self.__Username = pUsername    # STRING
+        self.__Password = pPassword    # STRING
+
+    def GetUsername(self):
+        return self.__Username
+
+    def CheckPassword(self, pAttempt):
+        if pAttempt == self.__Password:
+            return True
+        else:
+            return False
+
+    def SetPassword(self, pOldPassword, pNewPassword):
+        if pOldPassword == self.__Password and len(pNewPassword) >= 8:
+            self.__Password = pNewPassword
+            return True
+        else:
+            return False
+
 
 # Exercise 4
 class Clock:
     def __init__(self):
-        # Write your code here
-        pass
+        self.__Hours = 0       # INTEGER
+        self.__Minutes = 0     # INTEGER
+
+    def SetTime(self, pHours, pMinutes):
+        if pHours >= 0 and pHours <= 23 and pMinutes >= 0 and pMinutes <= 59:
+            self.__Hours = pHours
+            self.__Minutes = pMinutes
+            return True
+        else:
+            return False
+
+    def GetTime(self):
+        if self.__Hours < 10:
+            Hours = "0" + str(self.__Hours)
+        else:
+            Hours = str(self.__Hours)
+
+        if self.__Minutes < 10:
+            Minutes = "0" + str(self.__Minutes)
+        else:
+            Minutes = str(self.__Minutes)
+
+        return Hours + ":" + Minutes
+
+    def AddMinute(self):
+        self.__Minutes = self.__Minutes + 1
+
+        if self.__Minutes == 60:
+            self.__Minutes = 0
+            self.__Hours = self.__Hours + 1
+
+        if self.__Hours == 24:
+            self.__Hours = 0
