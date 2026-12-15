@@ -5,8 +5,17 @@
 # Exercise 1
 class Player:
     def __init__(self, pName):
-        # Write your code here
-        pass
+        self.__Name = pName       # STRING
+        self.__Score = 0          # INTEGER
+
+    def GetName(self):
+        return self.__Name
+
+    def GetScore(self):
+        return self.__Score
+
+    def AddPoints(self, pPoints):
+        self.__Score = self.__Score + pPoints
 
 # Exercise 2
 class Product:
