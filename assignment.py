@@ -20,9 +20,32 @@ class Player:
 # Exercise 2
 class Product:
     def __init__(self, pName, pPrice, pStock):
-        # Write your code here
-        pass
+        self.__Name = pName       # STRING
+        self.__Price = pPrice     # REAL
+        self.__Stock = pStock     # INTEGER
 
+    def GetName(self):
+        return self.__Name
+
+    def GetPrice(self):
+        return self.__Price
+
+    def GetStock(self):
+        return self.__Stock
+
+    def SetPrice(self, pPrice):
+        if pPrice > 0:
+            self.__Price = pPrice
+            return True
+        else:
+            return False
+
+    def SetStock(self, pStock):
+        if pStock >= 0:
+            self.__Stock = pStock
+            return True
+        else:
+            return False
 # Exercise 3
 class User:
     def __init__(self, pUsername, pPassword):
